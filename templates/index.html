@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Restaurant Manager</h1>
+            <p>Simple management system for your restaurant</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="menu">Menu</button>
+            <button class="tab" data-tab="orders">Orders</button>
+            <button class="tab" data-tab="tables">Tables</button>
+            <button class="tab" data-tab="customers">Customers</button>
+        </nav>
+
+        <!-- Menu Section -->
+        <section id="menu" class="tab-content active">
+            <div class="section-header">
+                <h2>Menu Items</h2>
+                <button class="btn btn-primary" onclick="showAddForm('menu')">+ Add Item</button>
+            </div>
+            <div id="menu-form" class="form-modal hidden">
+                <input type="text" id="menu-name" placeholder="Item Name">
+                <select id="menu-category">
+                    <option value="Starter">Starter</option>
+                    <option value="Main">Main</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Drink">Drink</option>
+                </select>
+                <input type="number" id="menu-price" placeholder="Price" step="0.01">
+                <input type="text" id="menu-description" placeholder="Description">
+                <button class="btn btn-primary" onclick="addMenuItem()">Save</button>
+                <button class="btn btn-secondary" onclick="hideForm('menu')">Cancel</button>
+            </div>
+            <div class="grid" id="menu-grid"></div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="tab-content">
+            <div class="section-header">
+                <h2>Orders</h2>
+                <button class="btn btn-primary" onclick="showAddForm('orders')">+ New Order</button>
+            </div>
+            <div id="orders-form" class="form-modal hidden">
+                <input type="text" id="order-customer" placeholder="Customer Name">
+                <input type="text" id="order-items" placeholder="Items (comma separated)">
+                <input type="number" id="order-total" placeholder="Total" step="0.01">
+                <select id="order-status">
+                    <option value="pending">Pending</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="ready">Ready</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button class="btn btn-primary" onclick="addOrder()">Save</button>
+                <button class="btn btn-secondary" onclick="hideForm('orders')">Cancel</button>
+            </div>
+            <div class="list" id="orders-list"></div>
+        </section>
+
+        <!-- Tables Section -->
+        <section id="tables" class="tab-content">
+            <div class="section-header">
+                <h2>Tables</h2>
+            </div>
+            <div class="grid" id="tables-grid"></div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customers" class="tab-content">
+            <div class="section-header">
+                <h2>Customers</h2>
+                <button class="btn btn-primary" onclick="showAddForm('customers')">+ Add Customer</button>
+            </div>
+            <div id="customers-form" class="form-modal hidden">
+                <input type="text" id="customer-name" placeholder="Customer Name">
+                <input type="text" id="customer-phone" placeholder="Phone">
+                <input type="email" id="customer-email" placeholder="Email">
+                <button class="btn btn-primary" onclick="addCustomer()">Save</button>
+                <button class="btn btn-secondary" onclick="hideForm('customers')">Cancel</button>
+            </div>
+            <div class="list" id="customers-list"></div>
+        </section>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
